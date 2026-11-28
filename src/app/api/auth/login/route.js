@@ -64,8 +64,13 @@ export async function POST(req) {
     });
   } catch (error) {
     console.error("Login error:", error);
+    const message = error?.message?.includes("P1001")
+      ? "Cannot connect to database server. Please verify your DATABASE_URL in Vercel settings."
+      : error?.message?.includes("P2021") || error?.message?.includes("does not exist")
+      ? "Database table not found. Please ensure database schema is pushed."
+      : "Login failed: " + (error?.message || "Please try again.");
     return NextResponse.json(
-      { error: "Login failed. Please try again." },
+      { error: message },
       { status: 500 }
     );
   }
