@@ -4,53 +4,55 @@
 
 :root,
 [data-theme="dark"] {
-  --bg-primary: #0a0f1c;
-  --bg-secondary: #111827;
-  --bg-card: #1a2235;
-  --bg-card-hover: #1e2a40;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --accent-blue: #3b82f6;
-  --accent-cyan: #06b6d4;
+  --bg-primary: #0c1412;
+  --bg-secondary: #111e1a;
+  --bg-card: #152520;
+  --bg-card-hover: #1b2f29;
+  --text-primary: #f4f6f5;
+  --text-secondary: #a3b8b1;
+  --text-muted: #6a827a;
+  --accent-gold: #e2b15a;
+  --accent-emerald: #10b981;
   --accent-green: #22c55e;
-  --accent-yellow: #eab308;
+  --accent-yellow: #f59e0b;
   --accent-orange: #f97316;
   --accent-red: #ef4444;
-  --border-color: #1e293b;
-  --glass-bg: rgba(26, 34, 53, 0.75);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --gradient-start: #3b82f6;
-  --gradient-end: #06b6d4;
+  --border-color: #213831;
+  --glass-bg: rgba(21, 37, 32, 0.82);
+  --glass-border: rgba(226, 177, 90, 0.16);
+  --gradient-start: #e2b15a;
+  --gradient-end: #10b981;
+  --theme-glow: rgba(226, 177, 90, 0.35);
+  --theme-glow-ambient: rgba(16, 185, 129, 0.18);
   --logo-filter: brightness(0) invert(1);
-  --evidence-bg: rgba(0, 0, 0, 0.4);
-  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
-  --preset-bg: #111827;
+  --evidence-bg: rgba(0, 0, 0, 0.35);
+  --card-shadow: 0 10px 30px -4px rgba(4, 10, 8, 0.55);
 }
 
 [data-theme="light"] {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
+  --bg-primary: #fbf9f5;
+  --bg-secondary: #f4eee4;
   --bg-card: #ffffff;
-  --bg-card-hover: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --accent-blue: #2563eb;
-  --accent-cyan: #0891b2;
+  --bg-card-hover: #faf5eb;
+  --text-primary: #121c18;
+  --text-secondary: #4a5e57;
+  --text-muted: #718780;
+  --accent-gold: #b8860b;
+  --accent-emerald: #059669;
   --accent-green: #16a34a;
   --accent-yellow: #ca8a04;
   --accent-orange: #ea580c;
   --accent-red: #dc2626;
-  --border-color: #e2e8f0;
-  --glass-bg: rgba(255, 255, 255, 0.85);
-  --glass-border: rgba(0, 0, 0, 0.08);
-  --gradient-start: #2563eb;
-  --gradient-end: #0891b2;
+  --border-color: #e5ded2;
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(184, 134, 11, 0.2);
+  --gradient-start: #b8860b;
+  --gradient-end: #059669;
+  --theme-glow: rgba(184, 134, 11, 0.28);
+  --theme-glow-ambient: rgba(5, 150, 105, 0.14);
   --logo-filter: none;
   --evidence-bg: rgba(0, 0, 0, 0.04);
-  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.06);
-  --preset-bg: #f8fafc;
+  --card-shadow: 0 6px 24px -2px rgba(40, 48, 44, 0.08);
 }
 
 * {
@@ -100,7 +102,7 @@ body {
 }
 
 .theme-toggle-btn:hover {
-  border-color: var(--accent-blue);
+  border-color: var(--accent-gold);
   transform: translateY(-1px);
 }
 
@@ -133,8 +135,8 @@ body {
 }
 
 .glow-border {
-  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3),
-              0 0 20px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 0 1px var(--theme-glow),
+              0 0 24px var(--theme-glow-ambient);
 }
 
 .card {
@@ -147,7 +149,7 @@ body {
 }
 
 .card:hover {
-  border-color: rgba(59, 130, 246, 0.4);
+  border-color: var(--glass-border);
 }
 
 /* ── Layout ────────────────────────────────────────────── */
@@ -201,7 +203,7 @@ body {
 .nav-link:hover,
 .nav-link.active {
   color: var(--text-primary);
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(226, 177, 90, 0.12);
 }
 
 /* ── Hero Split Layout (Headline left, 1:1 Slideshow right) ── */
@@ -422,8 +424,8 @@ body {
 
 .form-input:focus,
 .form-textarea:focus {
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px var(--theme-glow);
 }
 
 .form-textarea {
@@ -461,7 +463,7 @@ body {
 .btn-primary:hover {
   opacity: 0.92;
   transform: translateY(-1px);
-  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 20px var(--theme-glow);
 }
 
 .btn-primary:disabled {
@@ -479,8 +481,8 @@ body {
 
 .btn-ghost:hover {
   color: var(--text-primary);
-  border-color: var(--accent-blue);
-  background: rgba(59, 130, 246, 0.06);
+  border-color: var(--accent-gold);
+  background: rgba(226, 177, 90, 0.08);
 }
 
 /* ── Risk Badges ───────────────────────────────────────── */
@@ -582,7 +584,7 @@ body {
   border-left-color: var(--accent-yellow);
 }
 .flag-card.severity-low {
-  border-left-color: var(--accent-blue);
+  border-left-color: var(--accent-gold);
 }
 
 .flag-severity {

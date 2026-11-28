@@ -17,7 +17,7 @@ const SEVERITY_COLORS = {
   critical: "var(--accent-red)",
   high: "var(--accent-orange)",
   medium: "var(--accent-yellow)",
-  low: "var(--accent-blue)",
+  low: "var(--accent-gold)",
 };
 
 const RISK_COLORS = {
@@ -129,7 +129,7 @@ export default function ReportView({ report, onReset }) {
                           ? "var(--accent-orange)"
                           : score > 5
                             ? "var(--accent-yellow)"
-                            : "var(--accent-blue)",
+                            : "var(--accent-gold)",
                   }}
                 />
               </div>
