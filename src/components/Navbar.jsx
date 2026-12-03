@@ -9,11 +9,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const { user, loading, logout } = useAuth();
 
-  // The navbar remains hidden until the user is successfully logged in
-  if (loading || !user) {
-    return null;
-  }
-
   const links = [
     { href: "/", label: "Home" },
     { href: "/verify", label: "Verify" },
@@ -48,23 +43,25 @@ export default function Navbar() {
           {/* Light / Dark Mode Toggle button placed BEFORE user info / sign out */}
           <ThemeToggle />
 
-          {/* User Info Pill & Logout */}
-          <div className="nav-user-pill">
-            <span className="nav-user-avatar">
-              {(user.name || user.email || "U")[0].toUpperCase()}
-            </span>
-            <span className="nav-user-name" title={user.email}>
-              {user.name || user.email}
-            </span>
-            <button
-              type="button"
-              onClick={logout}
-              className="btn-logout"
-              title="Sign out"
-            >
-              Sign Out
-            </button>
-          </div>
+          {/* User Info Pill & Logout (only shown when signed in) */}
+          {!loading && user && (
+            <div className="nav-user-pill">
+              <span className="nav-user-avatar">
+                {(user.name || user.email || "U")[0].toUpperCase()}
+              </span>
+              <span className="nav-user-name" title={user.email}>
+                {user.name || user.email}
+              </span>
+              <button
+                type="button"
+                onClick={logout}
+                className="btn-logout"
+                title="Sign out"
+              >
+                Sign Out
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </nav>

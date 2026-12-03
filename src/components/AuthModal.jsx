@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import ThemeToggle from "./ThemeToggle";
 import { registerSchema, loginSchema, formatZodError } from "@/lib/schemas";
@@ -45,6 +46,22 @@ export default function AuthModal() {
   return (
     <div className="auth-overlay-backdrop">
       <div className="auth-modal-card">
+        {/* Top-Left Back to Home Link */}
+        <Link
+          href="/"
+          className="btn btn-ghost"
+          style={{
+            position: "absolute",
+            top: 16,
+            left: 16,
+            padding: "6px 12px",
+            fontSize: "0.8125rem",
+            borderRadius: "8px",
+          }}
+        >
+          ← Home
+        </Link>
+
         {/* Top-Right Light Mode Toggle */}
         <div style={{ position: "absolute", top: 16, right: 16 }}>
           <ThemeToggle />

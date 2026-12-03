@@ -10,7 +10,7 @@ export default function VerifyPage() {
   const [report, setReport] = useState(null);
   const { user, loading } = useAuth();
 
-  const isBlurred = !loading && !user;
+  const isBlurred = loading || !user;
 
   const handleResult = (newReport) => {
     setReport(newReport);
@@ -47,7 +47,7 @@ export default function VerifyPage() {
       </div>
 
       {/* Auth Modal Overlay when user is not logged in */}
-      {isBlurred && <AuthModal />}
+      {!loading && !user && <AuthModal />}
     </div>
   );
 }
